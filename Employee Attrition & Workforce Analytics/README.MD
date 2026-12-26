@@ -255,11 +255,16 @@ Employees working overtime recorded an attrition rate approximately **2.92 times
 
 ## 📁 Project Structure
 
+
+
 ```text
-Employee Attrition & Productivity Report/
+Employee Attrition & Workforce Analytics/
 │
 ├── datasets/
-│   └── HR Analytics Data.xlsx
+│   ├── raw/
+│   │   └── HR_Analytics.csv
+│   └── prepared/
+│       └── HR Analytics Data.xlsx
 │
 ├── documentation/
 │   ├── data_model.png
@@ -268,6 +273,7 @@ Employee Attrition & Productivity Report/
 ├── Hr_working_dashboard.xlsx
 └── README.MD
 ```
+
 
 ---
 
