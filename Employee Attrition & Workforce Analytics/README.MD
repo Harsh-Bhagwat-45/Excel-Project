@@ -1,209 +1,21 @@
 
-# 📊 Employee Attrition & Workforce Analytics
+# Employee Attrition & Workforce Analytics | Excel
 
-An end-to-end HR analytics project using Microsoft Excel, Power Query, Power Pivot, and DAX to analyze workforce characteristics, employee attrition, and retention opportunities.
+An end-to-end HR analytics project analyzing **1,470 employees** to understand workforce characteristics, employee attrition patterns, and retention opportunities through an interactive dashboard.
+
+**Tools:** Excel · Power Query · Power Pivot · DAX · Pivot Tables · Interactive Slicers
 
 ---
 
-## 📌 Project Overview
-
-This project transforms raw HR data into a structured analytical model and an interactive dashboard.
-
-The analysis explores employee attrition across departments, job roles, age groups, salary levels, gender, and overtime status to support evidence-based HR decision-making.
-
-## 📷 Dashboard Preview
+## Dashboard Preview
 
 ![Employee Attrition and Workforce Analytics Dashboard](documentation/Hr_analytics_dashboard.png)
 
 ---
 
-## 🎯 Business Objectives
-
-- Monitor workforce size and employee attrition.
-- Identify departments and job roles with higher attrition counts.
-- Analyze attrition across demographic and compensation groups.
-- Examine the relationship between overtime and attrition.
-- Identify employee retention improvement opportunities.
-
----
-
-## 🛠️ Tools & Technologies
-
-| Tool | Purpose |
-|---|---|
-| Microsoft Excel | Data analysis and reporting |
-| Power Query | Data ingestion, cleaning, and transformation |
-| Power Pivot | Relational data modeling |
-| DAX | KPI calculations and analytical measures |
-| Pivot Tables & Charts | Data aggregation and visualization |
-| Slicers | Interactive dashboard filtering |
-
----
-
-## 📂 Dataset Overview
-
-The original HR dataset contains 1,480 records and 38 columns.
-
-The dataset was logically organized into eight subject-specific sheets alongside the master dataset to simplify data understanding and modeling.
-
-| Dataset | Description |
-|---|---|
-| HR Analytics | Master employee dataset |
-| Employee Details | Employee identifiers and demographics |
-| Job Information | Department, job role, travel, and overtime |
-| Education Information | Education and training |
-| Experience & Career | Experience, tenure, and career progression |
-| Salary & Compensation | Income, salary slabs, and compensation |
-| Job Satisfaction & Rating | Satisfaction, performance, and work-life balance |
-| Other HR Factors | Distance from home and stock options |
-| Target Variable | Employee attrition status |
-
-### Dataset Summary
+## Key Performance Indicators
 
 | Metric | Value |
-|---|---:|
-| Raw Records | 1,480 |
-| Unique Employees in Final Model | 1,470 |
-| Original Master Columns | 38 |
-| Transformed Master Columns | 36 |
-| Power Query Queries | 9 |
-
----
-
-## 🔄 Project Workflow
-
-```text
-Original HR Dataset
-        ↓
-Logical Dataset Organization
-        ↓
-Power Query — Ingestion & Data Profiling
-        ↓
-Data Cleaning & Transformation
-        ↓
-Power Pivot Data Model
-        ↓
-DAX Measures & KPIs
-        ↓
-Pivot Tables & Charts
-        ↓
-Interactive Dashboard
-        ↓
-Business Insights & Recommendations
-```
-
----
-
-## 🧹 Data Cleaning & Transformation
-
-Nine queries were imported and processed using the Power Query graphical interface.
-
-| Transformation | Implementation |
-|---|---|
-| Data Ingestion | Imported nine worksheets from the source workbook |
-| Header Promotion | Assigned appropriate column headers |
-| Data Type Enforcement | Applied text and whole-number data types |
-| Column Pruning | Removed EmployeeCount, Over18, and StandardHours from the master query, along with empty columns from Job Information |
-| Missing Value Handling | Replaced missing YearsWithCurrManager values with zero in the master query |
-| Deduplication | Removed duplicate employee IDs from the master and Employee Details queries |
-| Error Handling | Removed error-containing records from selected columns |
-| Row Filtering | Applied filtering and blank-row removal |
-| Index Creation | Added a sequential index to the master table |
-| Column Reordering | Organized attributes for analysis |
-
-### Data Quality Assessment
-
-Power Query column profiling was used to identify missing values, data errors, and column validity.
-
-Entire-dataset profiling was performed on the master query, which showed 100% valid values, 0% errors, and 0% empty values after transformation.
-
-The final analytical model contains 1,470 unique employees.
-
----
-
-## 🗃️ Data Modeling
-
-A relational analytical model was developed using Power Pivot.
-
-- 9 analytical tables
-- 8 table relationships
-- HR Analytics as the central master table
-- EmpID as the common relationship key
-- 6 DAX measures
-
-### Data Model Diagram
-
-![Power Pivot Data Model](documentation/data_model.png)
-
----
-
-## 🧮 DAX Measures
-
-| Measure | Calculation Logic |
-|---|---|
-| Total Employees | Distinct count of employee IDs |
-| Attrition Count | Count of employees with Attrition equal to Yes |
-| Attrition Rate | Attrition Count / Total Employees |
-| Average Salary | Average monthly income |
-| Average Employee Age | Average employee age |
-| Overtime Employees | Count of employees working overtime |
-
-### Sample DAX Measures
-
-**Total Employees**
-
-```dax
-Total Employes =
-DISTINCTCOUNT('HR Analytics'[EmpID])
-```
-
-**Attrition Count**
-
-```dax
-Attrition Count =
-CALCULATE(
-    COUNT('HR Analytics'[EmpID]),
-    'HR Analytics'[Attrition] = "yes"
-)
-```
-
-**Attrition Rate**
-
-```dax
-Attrition Rate =
-DIVIDE([Attrition Count], [Total Employes])
-```
-
-The sample formulas retain the original measure names used in the analytical workbook.
-
----
-
-## 📊 Dashboard & Exploratory Data Analysis
-
-Pivot Tables and Pivot Charts were used to analyze six business dimensions:
-
-- Attrition by Department
-- Attrition by Job Role
-- Attrition by Age Group
-- Attrition by Salary Slab
-- Attrition by Overtime
-- Attrition by Gender
-
-### Dashboard Features
-
-- 4 KPI cards
-- 6 analytical charts
-- 5 interactive slicers
-
-### Interactive Filters
-
-Gender, Marital Status, Age Group, Department, and Salary Slab.
-
----
-
-## 📈 Key Performance Indicators
-
-| KPI | Value |
 |---|---:|
 | Total Employees | 1,470 |
 | Attrition Count | 237 |
@@ -214,21 +26,32 @@ Gender, Marital Status, Age Group, Department, and Salary Slab.
 
 ---
 
-## 💡 Key Business Insights
+## Business Problem
 
-- **Overall Attrition:** 237 out of 1,470 employees left the organization, representing a 16.12% attrition rate.
+Employee attrition increases recruitment costs, affects workforce productivity, and creates challenges in retaining experienced employees.
 
-- **Department:** Research & Development recorded the highest attrition count (133), followed by Sales (92) and Human Resources (12).
+This project addresses the following questions:
 
-- **Age Group:** Employees aged 26–35 accounted for 116 departures, approximately 49% of total attrition.
+- Which departments and job roles record the highest attrition counts?
+- Which employee age groups contribute most to attrition?
+- How does attrition vary across salary groups?
+- What is the relationship between overtime and employee attrition?
+- Which workforce segments require further retention analysis?
 
-- **Salary:** Employees in the up-to-5k salary slab accounted for 163 departures, approximately 69% of total attrition.
+---
 
-- **Gender:** Male employees accounted for 63.29% and female employees for 36.71% of total attrition.
+## Key Business Insights
 
-- **Job Role:** Laboratory Technicians recorded the highest attrition count (62), followed by Sales Executives (57) and Research Scientists (47).
+| Analysis | Finding |
+|---|---|
+| Overall Attrition | 237 out of 1,470 employees left the organization, representing a 16.12% attrition rate. |
+| Department | Research & Development recorded 133 departures, followed by Sales (92) and Human Resources (12). |
+| Age Group | Employees aged 26–35 accounted for approximately 49% of total attrition. |
+| Compensation | Employees in the up-to-5k salary slab accounted for 163 departures, approximately 69% of total attrition. |
+| Gender | Male employees accounted for 63.29% and female employees for 36.71% of total attrition. |
+| Job Role | Laboratory Technicians recorded the highest attrition count (62), followed by Sales Executives (57) and Research Scientists (47). |
 
-### Overtime and Attrition
+### Overtime and Attrition Analysis
 
 | Metric | Overtime: Yes | Overtime: No |
 |---|---:|---:|
@@ -236,26 +59,140 @@ Gender, Marital Status, Age Group, Department, and Salary Slab.
 | Attrition Count | 127 | 110 |
 | Attrition Rate | 30.53% | 10.44% |
 
-Employees working overtime recorded an attrition rate approximately **2.92 times higher** than employees without overtime, indicating a strong observed association between overtime and employee attrition.
+Employees working overtime recorded an attrition rate approximately **2.92 times as high** as employees without overtime, indicating a strong observed association between overtime and employee attrition.
+
+Attrition counts, group-specific attrition rates, and shares of total attrition are interpreted separately. Observed associations do not establish causation.
 
 ---
 
-## 🎯 Business Recommendations
+## Dataset Overview
 
-| Business Area | Recommendation |
+The original HR dataset was logically organized into eight subject-specific sheets alongside the master employee dataset to support data understanding and relational modeling.
+
+| Dataset | Description |
 |---|---|
-| Workload Management | Review overtime requirements and workload distribution |
-| Compensation | Evaluate compensation competitiveness across salary groups |
-| Career Development | Review promotion and career progression opportunities |
-| Departmental Retention | Investigate department-specific attrition rates |
-| Job Satisfaction | Assess role-specific working conditions and employee satisfaction |
-| Workforce Retention | Monitor attrition metrics and evaluate retention initiatives |
+| HR Analytics | Master employee dataset |
+| Employee Details | Employee demographics |
+| Job Information | Department, job role, travel, and overtime |
+| Education Information | Education and training |
+| Experience & Career | Experience, tenure, and career progression |
+| Salary & Compensation | Income and compensation |
+| Job Satisfaction & Rating | Satisfaction, performance, and work-life balance |
+| Other HR Factors | Distance from home and stock options |
+| Target Variable | Employee attrition status |
+
+| Project Metric | Value |
+|---|---:|
+| Original Records | 1,480 |
+| Final Unique Employees | 1,470 |
+| Original Master Columns | 38 |
+| Transformed Master Columns | 36 |
+| Power Query Queries | 9 |
+| Power Pivot Tables | 9 |
+| DAX Measures | 6 |
+
+The original and prepared datasets are maintained separately to preserve source data and support reproducible analysis.
 
 ---
 
-## 📁 Project Structure
+## Analytical Workflow
 
+```mermaid
+flowchart TD
+    A[Raw HR Dataset] --> B[Logical Dataset Organization]
+    B --> C[Power Query: Data Ingestion]
+    C --> D[Data Profiling and Validation]
+    D --> E[Data Cleaning and Transformation]
+    E --> F[Power Pivot Data Model]
+    F --> G[DAX Measures]
+    G --> H[Pivot Tables and Charts]
+    H --> I[Interactive Dashboard]
+    I --> J[Business Insights]
+```
 
+---
+
+## Technical Implementation
+
+### Data Cleaning & Transformation
+
+Nine queries were imported and processed using the Power Query graphical interface.
+
+- Promoted column headers and assigned appropriate data types.
+- Removed duplicate employee IDs from the master and Employee Details queries.
+- Removed redundant columns, including EmployeeCount, Over18, and StandardHours, from the master query.
+- Removed unnecessary empty columns from Job Information.
+- Handled missing YearsWithCurrManager values by replacing them with zero.
+- Removed blank rows and error-containing records from selected columns.
+- Added a sequential index to the master table.
+- Reordered columns for analytical consistency.
+
+### Data Modeling
+
+Developed a relational Power Pivot model consisting of:
+
+- 9 analytical tables
+- 8 table relationships
+- HR Analytics as the central analytical table
+- EmpID as the common relationship key
+
+![Power Pivot Data Model](documentation/data_model.png)
+
+### DAX Measures
+
+Developed six measures for workforce analytics:
+
+- Total Employees
+- Attrition Count
+- Attrition Rate
+- Average Salary
+- Average Employee Age
+- Overtime Employees
+
+### Data Quality & Validation
+
+- Performed column profiling and data quality assessment.
+- Checked missing values, errors, and data type consistency.
+- Verified employee ID uniqueness in the master dataset.
+- Reconciled total employees and attrition counts.
+- Verified dashboard KPI calculations against Pivot Table results.
+- Tested interactive slicers.
+
+Entire-dataset profiling of the transformed master query showed 100% valid values, with no errors or empty values.
+
+---
+
+## Interactive Dashboard
+
+The dashboard contains four KPI cards, six analytical visualizations, and five interactive slicers.
+
+### Analytical Visualizations
+
+- Attrition by Department
+- Attrition by Job Role
+- Attrition by Age Group
+- Attrition by Salary Slab
+- Attrition by Overtime
+- Attrition by Gender
+
+### Interactive Filters
+
+Gender · Marital Status · Age Group · Department · Salary Slab
+
+---
+
+## Business Recommendations
+
+- Review overtime requirements and workload distribution.
+- Evaluate compensation competitiveness across salary groups.
+- Assess career development and promotion opportunities.
+- Investigate department-specific attrition rates.
+- Review role-specific working conditions and employee satisfaction.
+- Monitor workforce retention metrics and evaluate retention initiatives.
+
+---
+
+## Repository Structure
 
 ```text
 Employee Attrition & Workforce Analytics/
@@ -274,50 +211,22 @@ Employee Attrition & Workforce Analytics/
 └── README.MD
 ```
 
+## Explore the Project
+
+- [Working Excel Dashboard](Hr_working_dashboard.xlsx)
+- [Raw Dataset](datasets/raw/HR_Analytics.csv)
+- [Prepared Dataset](datasets/prepared/HR%20Analytics%20Data.xlsx)
+- [Dashboard Preview](documentation/Hr_analytics_dashboard.png)
+- [Data Model](documentation/data_model.png)
+
+The working workbook contains the complete analytical implementation, including Power Query transformations, Power Pivot relationships, DAX measures, Pivot Tables, interactive charts, and business insights.
+
+To refresh the project on another computer, update the prepared dataset path through Power Query Data Source Settings.
 
 ---
 
-## ▶️ How to Use
+## Conclusion
 
-1. Download or clone the repository.
-2. Open `Hr_working_dashboard.xlsx` in Microsoft Excel Desktop with Power Pivot support.
-3. Explore the Power Query transformations and Power Pivot data model.
-4. Review the DAX measures, Pivot Tables, and charts.
-5. Interact with the dashboard using the available slicers.
-6. Explore the `BQ & Insights` worksheet.
+This project demonstrates how raw workforce data can be transformed into structured HR insights using Microsoft Excel.
 
-### Refreshing the Data
-
-Update the Power Query source workbook path to the downloaded `datasets/HR Analytics Data.xlsx` file, including dependent source references if necessary.
-
-Use Excel's **Refresh All** option to refresh the analytical model.
-
----
-
-## 📋 Analytical Considerations
-
-- Attrition count, group-specific attrition rate, and share of total attrition are distinct metrics.
-- Observed relationships between employee characteristics and attrition do not establish causation.
-- Missing YearsWithCurrManager values were replaced with zero as part of the original transformation process. This assumes missing tenure represents zero years and may affect tenure-based analysis.
-
----
-
-## 🚀 Skills Demonstrated
-
-- Data ingestion and logical dataset organization
-- Data profiling and quality assessment
-- Data cleaning and transformation
-- Relational data modeling
-- DAX calculations and KPI development
-- Exploratory data analysis
-- Interactive dashboard development
-- HR analytics and business insight generation
-- Technical documentation
-
----
-
-## 👨‍💻 Author
-
-**Harshad Suresh Bhagwat**
-
-GitHub: [Harsh-Bhagwat-45](https://github.com/Harsh-Bhagwat-45)
+The analysis highlights employee attrition patterns across departments, job roles, compensation groups, and overtime status, supporting evidence-based workforce analysis and retention planning.
