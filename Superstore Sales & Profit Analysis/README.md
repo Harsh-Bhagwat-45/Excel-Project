@@ -1,94 +1,198 @@
-📊 Superstore Sales & Profit Performance Dashboard
 
-📌 Project Overview
+# Superstore Sales & Profit Analysis | Excel
 
-This project analyzes retail sales data using Microsoft Excel.
-The objective is to uncover key insights related to sales, profit, customers, and regions through an interactive dashboard.
+An end-to-end retail analytics project analyzing **51,290 transaction line items across 25,035 unique orders** to evaluate sales growth, product profitability, regional performance, and customer purchasing patterns through an interactive Excel dashboard.
 
-🎯 Business Problem
+**Tools:** Microsoft Excel · Excel Formulas · Pivot Tables · Pivot Charts · Conditional Formatting · Slicers · Timeline
 
-Retail businesses often struggle to track profitability and identify high-performing areas.
+---
 
-This project answers:
+## Dashboard Preview
 
-Which category generates the highest profit?
+![Superstore Sales and Profit Performance Dashboard](documentation/dashboard.png)
 
-Which region performs best in sales?
+---
 
-Who are the top customers?
+## Key Performance Indicators
 
-How do discounts impact profit?
+| Metric | Value |
+|---|---:|
+| Total Unique Orders | 25,035 |
+| Distinct Customer Names | 795 |
+| Total Sales | ₹1,26,42,905 |
+| Total Profit | ₹14,69,035 |
+| Profit Margin | 11.62% |
 
-What is the overall sales trend?
+---
 
-🛠 Tools & Technologies Used
+## Business Problem
 
-Microsoft Excel
+Retail businesses need to monitor sales growth, evaluate profitability, understand customer purchasing patterns, and identify underperforming business segments.
 
-Data Cleaning (TRIM, CLEAN)
+This project addresses the following questions:
 
-XLOOKUP / INDEX-MATCH
+- How have sales and profit changed over time?
+- Which regions and product categories contribute the most sales?
+- Which product categories contain significant non-profitable transactions?
+- Which products and customers generate the highest sales?
+- Do higher sales always result in higher profitability?
 
-Pivot Tables & Charts
+---
 
-Conditional Analysis
+## Key Business Insights
 
-Interactive Slicers
+| Analysis | Finding |
+|---|---|
+| Overall Performance | The business generated ₹1.26 crore in sales and approximately ₹14.69 lakh in profit, achieving an 11.62% profit margin. |
+| Sales Growth | Annual sales increased by approximately 90.3% between 2011 and 2014. |
+| Yearly Performance | 2014 recorded the highest sales of ₹43 lakh, approximately 26.3% higher than 2013. |
+| Product Category | Technology generated the highest category sales of approximately ₹47.45 lakh. |
+| Category Profitability | Furniture recorded approximately ₹11.23 lakh in sales associated with non-profitable transactions. |
+| Regional Performance | The Central region generated the highest regional sales of approximately ₹28.22 lakh. |
+| Product Performance | Apple Smart Phone, Full Size recorded the highest product sales of ₹86,936. |
+| Customer Profitability | Sean Miller generated ₹35,170 in sales but recorded a loss of ₹410, demonstrating that higher sales do not necessarily imply higher profitability. |
 
-📊 Dashboard KPIs
+---
 
-Total Sales
+## Dataset Overview
 
-Total Profit
+| Attribute | Value |
+|---|---:|
+| Transaction Line Items | 51,290 |
+| Unique Orders | 25,035 |
+| Distinct Customer Names | 795 |
+| Distinct Product IDs | 10,292 |
+| Countries | 147 |
+| Markets | 7 |
+| Regions | 13 |
+| Product Categories | 3 |
+| Analysis Period | 2011–2014 |
 
-Profit Margin (%)
+The dataset contains order details, customer information, product attributes, geographical information, sales, profit, quantity, discounts, shipping costs, and order priority.
 
-Total Orders
+The prepared CSV was exported from the analytical workbook and is included for reproducibility.
 
-Total Customers
+---
 
-📈 Key Insights
+## Analytical Workflow
 
-Overall profit margin is around 11–12%, indicating stable performance.
+```mermaid
+flowchart TD
+    A[Superstore Dataset] --> B[Data Understanding and Organization]
+    B --> C[Data Preparation]
+    C --> D[Excel Formulas and Helper Columns]
+    D --> E[Sanity Checks and Conditional Analysis]
+    E --> F[Pivot Tables and Charts]
+    F --> G[Interactive Dashboard]
+    G --> H[Business Insights]
+```
 
-Technology category generates the highest profit.
+---
 
-Furniture category shows low profitability.
+## Technical Implementation
 
-West region performs best in both sales and profit.
+### Data Preparation
 
-Some high-sales customers generate losses due to discounts.
+- Organized order, customer, product, and sales information into separate worksheets.
+- Reviewed data structure and transaction-level granularity.
+- Identified repeated order IDs and calculated distinct order counts.
+- Prepared date, category, and financial attributes for analysis.
 
-Discounted sales increase revenue but reduce profit margins.
+### Feature Engineering
 
-📷 Dashboard Preview
-[![Dashboard Preview](https://github.com/Harsh-Bhagwat-45/Excel-Project/blob/main/Sales%20Analysis%20For%20a%20Retail%20Store/Retail%20Superstore.png)
+Created helper columns using Excel formulas.
 
-📁 Project Files
-Superstore Dashboard.png
+| Derived Column | Calculation |
+|---|---|
+| Order Year | YEAR function |
+| Order Month | TEXT function |
+| Profit Status | IF-based profit classification |
+| Shipping Days | Ship Date minus Order Date |
 
-Superstore_Dashboard.xlsx
+### KPI Calculations & Conditional Analysis
 
-Superstore_Data.csv
+Used Excel formulas and conditional aggregation to analyze:
 
-README.md
+- Total sales and profit
+- Profit margin
+- Distinct order counts
+- Distinct customer names
+- Profitable and non-profitable transactions
+- High-priority orders
+- Discounted and non-discounted sales
 
-🚀 Skills Demonstrated
+### Data Quality & Validation
 
-Data Cleaning & Transformation
+- Validated transaction row counts and distinct order counts.
+- Compared prepared CSV sales and profit totals with Pivot Table results.
+- Reconciled dashboard KPI values.
+- Reviewed profit status classifications.
+- Verified financial totals across yearly, regional, and product category analyses.
 
-Data Modeling
+The analysis distinguishes between transaction line items and unique orders. Distinct customer names are reported because a reliable unique customer identifier is not available in the prepared dataset.
 
-Business Analysis
+---
 
-Excel Dashboard Design
+## Interactive Dashboard
 
-Data Visualization
+The dashboard provides a consolidated view of retail sales and profitability through:
 
-Problem Solving
+- Five business KPI cards
+- Monthly sales trends by category
+- Regional sales and profit comparison
+- Sales by category and profitability status
+- Top 5 products by sales
+- Top 10 customers by sales
+- Conditional formatting for ranking tables
 
-🧠 Conclusion
+### Interactive Filters
 
+- Order Date Timeline
+- Product Category
+- Customer Segment
+- Region
 
-The analysis shows that profitability depends heavily on category, region, and discount strategy.
-Improving pricing strategy and focusing on high-performing segments can significantly boost business performance.
+---
+
+## Business Recommendations
+
+- Use historical sales trends to support inventory and demand planning.
+- Maintain the availability of high-performing products.
+- Investigate non-profitable transactions within the Furniture category.
+- Evaluate regional profit margins alongside sales contribution.
+- Review customer profitability instead of relying solely on sales rankings.
+- Assess discount and shipping cost patterns to identify profitability improvement opportunities.
+
+---
+
+## Repository Structure
+
+```text
+Superstore Sales & Profit Analysis/
+│
+├── datasets/
+│   └── prepared/
+│       └── Super_store_order.csv
+│
+├── documentation/
+│   └── dashboard.png
+│
+├── superstore_order_analysis.xlsx
+└── README.md
+```
+
+## Explore the Project
+
+- [Working Excel Dashboard](superstore_order_analysis.xlsx)
+- [Prepared Dataset](datasets/prepared/Super_store_order.csv)
+- [Dashboard Preview](documentation/dashboard.png)
+
+The working workbook contains the analytical worksheets, business questions, Excel formulas, sanity checks, conditional analysis, Pivot Tables, charts, and interactive dashboard.
+
+---
+
+## Conclusion
+
+This project demonstrates how retail transaction data can be transformed into actionable sales and profitability insights using Microsoft Excel.
+
+The analysis highlights the importance of distinguishing sales performance from profitability and demonstrates practical skills in formula-based analysis, data validation, conditional analysis, interactive reporting, and business insight generation.
